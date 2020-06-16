@@ -27,13 +27,17 @@ So for this, the following approach was taken:
 - javadocs were written for every entity and the most important services. These will help developers understand better what the code does, and also give insights for some technical decisions.
 - Spring REST API docs - Instead of creating a separate document for APIs, or simply adding javadocs, a better strategy is to document the integration tests themselves. Using Spring Rest Docs, the API itself is documented inside the integration tests. This makes the documentation alive, easy to maintain and understand.
 
-# Authentication
+## Authentication
 
 Many options are provided, and here API authentication with JWT token was chosen due to the following reasons:
 - JWT is quite light weighted;
 - it can be done in such a way where sessions are needles;
 
-# Profile for nosecure application
+## Docker
+
+There is the possibility of running this application using Docker. This is quite useful when one does not wish to setup the whole development environment, as well as holding all the benefits of deploying the application in a containerized environment.
+
+## Profile for nosecure application
 
 Note that one interesting profile available, is the so called `nosecure` one. When used, the application is run with Spring Security disabled. This is quite advantageous for development and testing where one does not want to care about authentication.
 
