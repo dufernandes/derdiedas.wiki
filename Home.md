@@ -41,5 +41,9 @@ There is the possibility of running this application using Docker. This is quite
 
 Note that one interesting profile available, is the so called `nosecure` one. When used, the application is run with Spring Security disabled. This is quite advantageous for development and testing where one does not want to care about authentication.
 
+## Vulnerabilities
 
+Nothing is perfect and this software has a few issues, such as:
+- ids are used as references to access services, which could be a problem. If they are incrementally created, others could know, for instance, how many users are in the system. Such information is not nice to be disclosed. Moreover, this gives away potential user ids. An alternative is to always provide random hashes instead of numbers, so any guesses would be virtually impossible.
+- There is method for fetching users by id, which basically can access information of any user. This obviously is not desired. This method should only be accessible to users with higher roles, and not by everyone.
 
